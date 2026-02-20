@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winning Hearts at Night | Chick-fil-A Dinner Workshop</title>
+<meta name="description" content="Interactive resource for Chick-fil-A Southwest Region Dinner Workshop participants. Winning Hearts Every Day strategy, Emotional Connections Marketing, and action planning tools.">
+<meta name="theme-color" content="#E51636">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<style>
+  :root {
+    --cfa-red: #E51636;
+    --cfa-red-dark: #C0102B;
+    --cfa-white: #FFFFFF;
+    --cfa-cream: #FFF8F0;
+    --cfa-gold: #D4A537;
+    --cfa-dark: #1A1A2E;
+    --cfa-gray: #5A5A6E;
+    --cfa-light-gray: #E8E8EE;
+    --cfa-green: #2E7D32;
+    --nav-height: 56px;
+    --section-padding: 80px 0;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --card-hover-shadow: 0 8px 40px rgba(0,0,0,0.14);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--cfa-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    background: var(--cfa-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+    height: var(--nav-height);
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 100%;
+  }
+  .nav-logo {
+    font-weight: 800; font-size: 1.05rem; color: var(--cfa-red);
+    letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .nav-links { display: flex; gap: 4px; flex-wrap: nowrap; }
+  .nav-links a {
+    text-decoration: none; color: var(--cfa-gray); font-size: 0.8rem;
+    padding: 6px 12px; border-radius: 20px; transition: all 0.25s;
+    font-weight: 500; white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--cfa-red); color: white;
+  }
+  .mobile-toggle {
+    display: none; background: none; border: none; font-size: 1.5rem;
+    cursor: pointer; color: var(--cfa-dark); padding: 8px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-overlay {
+    display: none; position: fixed; inset: 0; z-index: 998;
+    background: rgba(0,0,0,0.3);
+  }
+  .nav-overlay.open { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--cfa-red) 0%, var(--cfa-red-dark) 60%, #8B0A1E 100%);
+    color: white; text-align: center;
+    padding: calc(var(--nav-height) + 40px) 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    padding: 6px 20px; border-radius: 30px; font-size: 0.85rem;
+    margin-bottom: 24px; backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800;
+    line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.03em;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.15rem); opacity: 0.9;
+    max-width: 600px; margin: 0 auto 36px;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    margin-top: 48px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 2.2rem; font-weight: 800; display: block; }
+  .hero-stat .label {
+    font-size: 0.8rem; opacity: 0.75; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    animation: bounce 2s infinite; opacity: 0.6; font-size: 1.5rem;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: var(--section-padding); scroll-margin-top: var(--nav-height); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block; background: rgba(229,22,54,0.08);
+    color: var(--cfa-red); padding: 4px 16px; border-radius: 20px;
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px;
+  }
+  .section-header p {
+    color: var(--cfa-gray); max-width: 600px; margin: 0 auto;
+    font-size: clamp(0.92rem, 2vw, 1.05rem);
+  }
+  .alt-bg { background: var(--cfa-cream); }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white; border-radius: 16px; padding: 28px;
+    box-shadow: var(--card-shadow); transition: all 0.3s;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .card:hover { box-shadow: var(--card-hover-shadow); transform: translateY(-2px); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 18px; font-weight: 800;
+  }
+  .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .card p { color: var(--cfa-gray); font-size: 0.95rem; }
+
+  /* ===== GRID LAYOUTS ===== */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  /* ===== TRUETT SECTION ===== */
+  .truett-quote {
+    background: linear-gradient(135deg, var(--cfa-dark) 0%, #2D2D44 100%);
+    color: white; border-radius: 20px; padding: 48px; text-align: center;
+    margin-bottom: 40px; position: relative; overflow: hidden;
+  }
+  .truett-quote::before {
+    content: '\201C'; position: absolute; top: -20px; left: 20px;
+    font-size: 12rem; opacity: 0.05; font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .truett-quote blockquote {
+    font-size: clamp(1.2rem, 3vw, 1.5rem); font-style: italic; line-height: 1.5;
+    max-width: 700px; margin: 0 auto 16px; position: relative;
+  }
+  .truett-quote cite {
+    font-style: normal; opacity: 0.7; font-size: 0.9rem;
+  }
+  .truett-words {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin: 32px 0;
+  }
+  .truett-word {
+    background: rgba(229,22,54,0.08); color: var(--cfa-red);
+    padding: 8px 20px; border-radius: 30px; font-weight: 600;
+    font-size: 0.88rem; border: 1px solid rgba(229,22,54,0.15);
+  }
+
+  /* ===== COMMITMENT CARD ===== */
+  .commitment-card {
+    background: white; border-radius: 20px; padding: 36px;
+    box-shadow: var(--card-shadow); max-width: 700px; margin: 0 auto;
+    border: 2px solid rgba(229,22,54,0.1);
+  }
+  .commitment-card h3 {
+    font-size: 1.3rem; color: var(--cfa-red); margin-bottom: 8px;
+  }
+  .commitment-card p { color: var(--cfa-gray); margin-bottom: 20px; font-size: 0.95rem; }
+  .commitment-input {
+    width: 100%; border: 2px solid var(--cfa-light-gray);
+    border-radius: 12px; padding: 16px; font-size: 1rem;
+    font-family: inherit; resize: vertical; min-height: 100px;
+    transition: border-color 0.3s; background: white;
+  }
+  .commitment-input:focus { outline: none; border-color: var(--cfa-red); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--cfa-red); color: white; border: none;
+    padding: 12px 24px; border-radius: 10px; font-size: 0.92rem;
+    font-weight: 600; cursor: pointer; transition: all 0.25s;
+    margin-top: 16px; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { background: var(--cfa-red-dark); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-outline {
+    background: transparent; color: var(--cfa-red);
+    border: 2px solid var(--cfa-red);
+  }
+  .btn-outline:hover { background: var(--cfa-red); color: white; }
+  .toast {
+    background: rgba(46,125,50,0.08); border: 1px solid rgba(46,125,50,0.2);
+    border-radius: 12px; padding: 16px 20px; margin-top: 16px;
+    color: var(--cfa-green); font-size: 0.9rem; font-weight: 500;
+    opacity: 0; max-height: 0; overflow: hidden;
+    transition: opacity 0.3s, max-height 0.3s, margin 0.3s, padding 0.3s;
+  }
+  .toast.show {
+    opacity: 1; max-height: 80px; padding: 16px 20px; margin-top: 16px;
+  }
+
+  /* ===== FAMILY DATA ===== */
+  .data-highlight {
+    display: flex; align-items: center; gap: 16px;
+    background: white; border-radius: 14px; padding: 20px 24px;
+    box-shadow: var(--card-shadow);
+    border-left: 4px solid var(--cfa-red);
+  }
+  .data-highlight .big-num {
+    font-size: 1.8rem; font-weight: 800; color: var(--cfa-red);
+    white-space: nowrap; min-width: 60px;
+  }
+  .data-highlight .desc { color: var(--cfa-gray); font-size: 0.88rem; }
+  .data-highlight .desc strong { color: var(--cfa-dark); }
+
+  .insight-box {
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFF3E0 100%);
+    border-radius: 16px; padding: 28px; margin: 32px 0;
+    border: 1px solid rgba(212,165,55,0.2);
+  }
+  .insight-box h4 {
+    color: var(--cfa-gold); font-size: 0.82rem; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 12px; font-weight: 700;
+  }
+  .insight-box p { font-size: 0.95rem; }
+
+  /* ===== WINNING HEARTS DIAGRAM ===== */
+  .wh-diagram { max-width: 800px; margin: 0 auto; }
+  .wh-center { text-align: center; margin-bottom: 40px; }
+  .wh-heart {
+    width: 150px; height: 150px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--cfa-red), var(--cfa-red-dark));
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; color: white;
+    box-shadow: 0 8px 32px rgba(229,22,54,0.3);
+    position: relative;
+  }
+  .wh-heart::before {
+    content: ''; position: absolute; inset: -6px;
+    border: 2px dashed rgba(229,22,54,0.3); border-radius: 50%;
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .wh-heart-text {
+    font-size: 0.82rem; font-weight: 700; text-align: center;
+    line-height: 1.3; padding: 12px;
+  }
+  .wh-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .wh-col-title {
+    font-size: 1.05rem; font-weight: 800; margin-bottom: 16px;
+    padding-bottom: 8px; border-bottom: 3px solid var(--cfa-red);
+    color: var(--cfa-red);
+  }
+  .wh-item {
+    background: white; border-radius: 12px; padding: 18px;
+    margin-bottom: 12px; box-shadow: var(--card-shadow);
+    cursor: pointer; transition: all 0.25s;
+    border: 2px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wh-item:hover, .wh-item.expanded {
+    border-color: var(--cfa-red); box-shadow: var(--card-hover-shadow);
+  }
+  .wh-item h4 { font-size: 0.95rem; margin-bottom: 2px; }
+  .wh-item .wh-detail {
+    color: var(--cfa-gray); font-size: 0.85rem;
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    line-height: 1.6;
+  }
+  .wh-item.expanded .wh-detail { max-height: 400px; margin-top: 10px; }
+  .wh-item .toggle-hint {
+    font-size: 0.72rem; color: var(--cfa-red); margin-top: 4px;
+    opacity: 0.7;
+  }
+  .wh-foundation {
+    text-align: center; margin-top: 28px;
+    background: linear-gradient(90deg, var(--cfa-red), var(--cfa-red-dark));
+    color: white; padding: 18px 20px; border-radius: 12px;
+    font-weight: 700; font-size: 1rem;
+  }
+  .wh-foundation span {
+    font-weight: 400; font-size: 0.85rem; opacity: 0.9;
+  }
+
+  /* ===== RATING EXERCISE ===== */
+  .rating-section { margin-top: 40px; }
+  .rating-card {
+    background: white; border-radius: 14px; padding: 20px 24px;
+    box-shadow: var(--card-shadow); margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .rating-card h4 { font-size: 0.95rem; margin-bottom: 10px; }
+  .rating-slider-wrap { display: flex; align-items: center; gap: 14px; }
+  .rating-slider {
+    flex: 1; -webkit-appearance: none; appearance: none;
+    height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--cfa-red) 0%, var(--cfa-light-gray) 0%);
+    outline: none; cursor: pointer;
+  }
+  .rating-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--cfa-red); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(229,22,54,0.3); border: 3px solid white;
+  }
+  .rating-slider::-moz-range-thumb {
+    width: 24px; height: 24px;
+    border-radius: 50%; background: var(--cfa-red); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(229,22,54,0.3); border: 3px solid white;
+  }
+  .rating-slider::-moz-range-track {
+    height: 8px; border-radius: 4px; border: none;
+  }
+  .rating-val {
+    min-width: 38px; text-align: center; font-weight: 800;
+    font-size: 1.2rem; color: var(--cfa-red);
+  }
+  .rating-labels {
+    display: flex; justify-content: space-between;
+    font-size: 0.7rem; color: var(--cfa-gray); margin-top: 4px;
+    padding: 0 4px;
+  }
+
+  /* ===== ECM SECTION ===== */
+  .pillar-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: var(--card-shadow); transition: all 0.3s;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .pillar-card:hover { box-shadow: var(--card-hover-shadow); }
+  .pillar-header {
+    padding: 20px; color: white; font-weight: 700; font-size: 1.05rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pillar-body { padding: 20px; }
+  .pillar-body ul { list-style: none; padding: 0; }
+  .pillar-body li {
+    padding: 7px 0; border-bottom: 1px solid var(--cfa-light-gray);
+    color: var(--cfa-gray); font-size: 0.88rem;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .pillar-body li:last-child { border-bottom: none; }
+  .pillar-body li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 8px;
+  }
+  .pillar-food .pillar-header { background: linear-gradient(135deg, #E51636, #C0102B); }
+  .pillar-food li::before { background: var(--cfa-red); }
+  .pillar-people .pillar-header { background: linear-gradient(135deg, #1565C0, #0D47A1); }
+  .pillar-people li::before { background: #1565C0; }
+  .pillar-fun .pillar-header { background: linear-gradient(135deg, #F9A825, #F57F17); }
+  .pillar-fun li::before { background: #F9A825; }
+  .pillar-community .pillar-header { background: linear-gradient(135deg, #2E7D32, #1B5E20); }
+  .pillar-community li::before { background: #2E7D32; }
+
+  /* ===== CALENDAR ===== */
+  .ecm-calendar {
+    background: white; border-radius: 16px; padding: 28px;
+    box-shadow: var(--card-shadow); margin-top: 40px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ecm-calendar h3 { margin-bottom: 16px; font-size: 1.15rem; }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+    min-width: 580px;
+  }
+  .cal-header {
+    text-align: center; font-weight: 700; font-size: 0.75rem;
+    color: var(--cfa-gray); text-transform: uppercase;
+    padding: 6px; letter-spacing: 0.05em;
+  }
+  .cal-day {
+    border-radius: 10px; padding: 12px 6px; text-align: center;
+    font-size: 0.72rem; font-weight: 600; color: white;
+    min-height: 65px; display: flex; align-items: center;
+    justify-content: center; line-height: 1.3;
+  }
+  .scroll-indicator {
+    display: none; text-align: center; font-size: 0.72rem;
+    color: var(--cfa-gray); margin-top: 8px; opacity: 0.7;
+  }
+
+  /* ===== MY PLEASURE ===== */
+  .pleasure-counter {
+    background: linear-gradient(135deg, var(--cfa-dark), #2D2D44);
+    color: white; border-radius: 20px; padding: 40px 32px;
+    text-align: center; max-width: 600px; margin: 0 auto 40px;
+  }
+  .counter-num {
+    font-size: 4.5rem; font-weight: 800; line-height: 1;
+    margin: 12px 0; color: #FFD700;
+  }
+  @supports (-webkit-background-clip: text) {
+    .counter-num {
+      background: linear-gradient(135deg, #FFD700, #FFA000);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+  .counter-btns { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+  .counter-btn {
+    width: 52px; height: 52px; border-radius: 50%; border: none;
+    font-size: 1.4rem; cursor: pointer; transition: all 0.2s;
+    font-weight: 700; -webkit-tap-highlight-color: transparent;
+  }
+  .counter-btn.plus { background: var(--cfa-red); color: white; }
+  .counter-btn.minus { background: rgba(255,255,255,0.15); color: white; }
+  .counter-btn:hover { transform: scale(1.1); }
+  .counter-btn:active { transform: scale(0.95); }
+  .counter-btn.reset {
+    width: auto; border-radius: 8px; padding: 0 16px;
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);
+    font-size: 0.78rem;
+  }
+
+  .pleasure-story {
+    background: white; border-radius: 16px; padding: 28px;
+    box-shadow: var(--card-shadow); margin: 32px auto;
+    max-width: 700px; border-left: 4px solid var(--cfa-red);
+  }
+  .pleasure-story .story-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--cfa-red); font-weight: 700; margin-bottom: 12px;
+  }
+  .pleasure-story p { font-size: 0.95rem; color: var(--cfa-gray); }
+
+  /* ===== CHECKLIST ===== */
+  .action-checklist { max-width: 700px; margin: 0 auto; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--cfa-light-gray);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 26px; height: 26px; min-width: 26px;
+    border: 2px solid var(--cfa-light-gray);
+    border-radius: 6px; flex-shrink: 0; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center;
+    justify-content: center; margin-top: 2px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .check-box.checked {
+    background: var(--cfa-red); border-color: var(--cfa-red);
+  }
+  .check-box.checked::after {
+    content: '\2713'; color: white; font-size: 0.85rem; font-weight: 700;
+  }
+  .check-item.done .check-text { text-decoration: line-through; opacity: 0.5; }
+  .check-text { font-size: 0.92rem; }
+  .check-text strong { display: block; margin-bottom: 2px; }
+  .check-text span { color: var(--cfa-gray); font-size: 0.82rem; }
+
+  .progress-bar-wrap {
+    background: var(--cfa-light-gray); border-radius: 8px; height: 10px;
+    margin: 24px 0 8px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--cfa-red), var(--cfa-gold));
+    border-radius: 8px; transition: width 0.5s ease; width: 0%;
+  }
+  .progress-label { font-size: 0.78rem; color: var(--cfa-gray); text-align: right; }
+
+  /* ===== NOTES ===== */
+  .notes-area { max-width: 700px; margin: 0 auto; }
+  .notes-textarea {
+    width: 100%; min-height: 200px; border: 2px solid var(--cfa-light-gray);
+    border-radius: 14px; padding: 20px; font-family: inherit;
+    font-size: 1rem; resize: vertical; transition: border-color 0.3s;
+    line-height: 1.7; background: white;
+  }
+  .notes-textarea:focus { outline: none; border-color: var(--cfa-red); }
+  .notes-actions {
+    display: flex; gap: 12px; margin-top: 12px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .auto-saved {
+    font-size: 0.78rem; color: var(--cfa-green); opacity: 0;
+    transition: opacity 0.3s; margin-left: auto; font-weight: 500;
+  }
+  .auto-saved.show { opacity: 1; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--cfa-dark); color: rgba(255,255,255,0.7);
+    padding: 48px 24px; text-align: center;
+  }
+  footer .footer-brand {
+    font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 8px;
+  }
+  footer p { font-size: 0.82rem; max-width: 500px; margin: 0 auto; }
+
+  /* ===== ACCORDION ===== */
+  .accordion { max-width: 700px; margin: 0 auto; }
+  .acc-item { margin-bottom: 8px; }
+  .acc-trigger {
+    width: 100%; background: white; border: 1px solid var(--cfa-light-gray);
+    border-radius: 12px; padding: 16px 20px;
+    font-size: 0.95rem; font-weight: 600; text-align: left;
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .acc-trigger:hover { border-color: var(--cfa-red); }
+  .acc-trigger.open { border-color: var(--cfa-red); border-radius: 12px 12px 0 0; }
+  .acc-arrow { transition: transform 0.3s; font-size: 0.75rem; }
+  .acc-trigger.open .acc-arrow { transform: rotate(180deg); }
+  .acc-content {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    background: white; border: 1px solid var(--cfa-light-gray);
+    border-top: none; border-radius: 0 0 12px 12px;
+  }
+  .acc-content-inner {
+    padding: 20px 24px; color: var(--cfa-gray); font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .back-to-top {
+    position: fixed; bottom: 24px; right: 24px; z-index: 900;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--cfa-red); color: white; border: none;
+    font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 16px rgba(229,22,54,0.3);
+    opacity: 0; visibility: hidden; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .back-to-top.visible { opacity: 1; visibility: visible; }
+  .back-to-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(229,22,54,0.4); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    :root { --nav-height: 52px; }
+
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: white; flex-direction: column; padding: 12px 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1); gap: 2px; z-index: 999;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 16px; font-size: 0.9rem; border-radius: 10px; }
+    .mobile-toggle { display: block; }
+
+    .hero { min-height: 90vh; padding-bottom: 60px; }
+    .hero-stats { gap: 20px; }
+    .hero-stat .num { font-size: 1.8rem; }
+
+    section { padding: 56px 0; }
+    .section-header { margin-bottom: 36px; }
+
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; gap: 16px; }
+    .grid-4 { grid-template-columns: 1fr; gap: 16px; }
+
+    .truett-quote { padding: 28px 20px; }
+    .commitment-card { padding: 24px 20px; }
+
+    .data-highlight { padding: 16px 18px; }
+    .data-highlight .big-num { font-size: 1.5rem; min-width: 50px; }
+
+    .wh-columns { grid-template-columns: 1fr; gap: 20px; }
+
+    .scroll-indicator { display: block; }
+
+    .card { padding: 22px; }
+
+    .pleasure-counter { padding: 32px 20px; }
+    .counter-num { font-size: 3.5rem; }
+
+    .courteous-grid { grid-template-columns: 1fr !important; }
+
+    .back-to-top { bottom: 16px; right: 16px; }
+  }
+
+  @media (max-width: 380px) {
+    .container { padding: 0 16px; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .btn { padding: 12px 20px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo">Winning Hearts at Night</div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#truett">Truett's Legacy</a>
+      <a href="#families">Families</a>
+      <a href="#growth">Growth</a>
+      <a href="#ecm">4 Pillars</a>
+      <a href="#winning-hearts">Strategy</a>
+      <a href="#my-pleasure">My Pleasure</a>
+      <a href="#action">Action Plan</a>
+      <a href="#notes">My Notes</a>
+    </div>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge">Southwest Region Workshop</div>
+    <h1>Winning Hearts<br>at Night</h1>
+    <p>Maximizing the dinner day-part through care, connection, and the Winning Hearts Every Day strategy.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">8,000</span>
+        <span class="label">BOG Cards Distributed</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">1,000+</span>
+        <span class="label">Years CFA Experience</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">2</span>
+        <span class="label">Big Questions</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">&#8595;</div>
+</section>
+
+<!-- TWO BIG QUESTIONS -->
+<section id="questions">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">The Mission</span>
+      <h2>Two Questions That Change Everything</h2>
+      <p>If we can answer these two questions, our competitors have no chance.</p>
+    </div>
+    <div class="grid-2 fade-up">
+      <div class="card" style="border-top: 4px solid var(--cfa-red);">
+        <div class="card-icon" style="background: rgba(229,22,54,0.08); color: var(--cfa-red);">1</div>
+        <h3>How do we become the most caring company in the world at dinner?</h3>
+        <p>Share this question with your team. &ldquo;How will we become the world&rsquo;s most caring company at dinner at our restaurant? What does that look like here?&rdquo;</p>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--cfa-gold);">
+        <div class="card-icon" style="background: rgba(212,165,55,0.08); color: var(--cfa-gold);">2</div>
+        <h3>How do we win hearts every night?</h3>
+        <p>Take the Winning Hearts Every Day strategy and apply it specifically to the nighttime experience. Win moments. Deepen relationships. Create loyalty.</p>
+      </div>
+    </div>
+    <div class="insight-box fade-up" style="margin-top:32px;">
+      <h4>What Does It Mean to Win a Heart?</h4>
+      <p><strong>Workshop responses:</strong> Going above and beyond. Treating guests with honor, dignity, and respect. Surprise and delight. Winning moments. Recovering remarkably from mistakes&mdash;like the Ritz-Carlton, whose stories aren&rsquo;t about perfection but about how they <em>fixed</em> issues remarkably. Creating loyalty so guests <em>want</em> to choose your restaurant. Building relationships, not just transactions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUETT'S LEGACY -->
+<section class="alt-bg" id="truett">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Our Foundation</span>
+      <h2>Because Truett</h2>
+      <p>S. Truett Cathy&rsquo;s legacy is the foundation of everything we do. The further we get from Truett, the more we need to come back to him.</p>
+    </div>
+
+    <div class="truett-quote fade-up">
+      <blockquote>&ldquo;A good name is rather to be chosen than great riches.&rdquo;</blockquote>
+      <cite>Proverbs 22:1 &mdash; Truett Cathy&rsquo;s Life Verse</cite>
+    </div>
+
+    <div class="fade-up" style="text-align:center; margin-bottom: 20px;">
+      <p style="color: var(--cfa-gray); font-size: 0.92rem;">Words the workshop associated with Truett:</p>
+    </div>
+    <div class="truett-words fade-up">
+      <span class="truett-word">Patient</span>
+      <span class="truett-word">Humble</span>
+      <span class="truett-word">Inspiring</span>
+      <span class="truett-word">Graceful</span>
+      <span class="truett-word">Remarkable</span>
+      <span class="truett-word">Legacy</span>
+      <span class="truett-word">Entrepreneurial</span>
+      <span class="truett-word">Servant</span>
+      <span class="truett-word">Generous</span>
+      <span class="truett-word">Genuine</span>
+    </div>
+
+    <div class="insight-box fade-up">
+      <h4>Key Insights from the Workshop</h4>
+      <p>&ldquo;Truett treated everybody who came into the business like someone coming into his home. Imagine every Chick-fil-A across the country at night&mdash;every customer who comes in feels like they&rsquo;re being welcomed into somebody&rsquo;s house.&rdquo;</p>
+      <p style="margin-top:12px;">&ldquo;A lot of times people come to eat with you, they&rsquo;re not even hungry. They want to be around everybody in this room. That&rsquo;s what you created.&rdquo;</p>
+      <p style="margin-top:12px;">&ldquo;He flourished out of despair, and he helped others do the same. What an incredible opportunity we have to help others with what we&rsquo;re learning.&rdquo;</p>
+    </div>
+
+    <!-- COMMITMENT CARD -->
+    <div class="commitment-card fade-up" style="margin-top: 40px;">
+      <h3>Because Truett, I will&hellip;</h3>
+      <p>Personalize Truett&rsquo;s legacy for your role. What will you do because of who Truett was and how he lived?</p>
+      <textarea class="commitment-input" id="commitmentInput" placeholder='Example: "...have genuine heartfelt hospitality. No one is a stranger. We never know how we can change a life and make a remarkable experience."'></textarea>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap: wrap;">
+        <button class="btn" onclick="saveCommitment()">Save My Commitment</button>
+        <button class="btn btn-outline" onclick="downloadCommitment()">Download</button>
+      </div>
+      <div class="toast" id="commitmentToast">Saved! Your commitment is stored in your browser. Come back anytime to review it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIES DATA -->
+<section id="families">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">The Opportunity</span>
+      <h2>Winning with Families at Dinner</h2>
+      <p>Families are core to Chick-fil-A&rsquo;s business, but their behaviors are changing. Here&rsquo;s what the data tells us.</p>
+    </div>
+
+    <div class="grid-3 fade-up">
+      <div class="data-highlight">
+        <div class="big-num">35%</div>
+        <div class="desc"><strong>of CFA customers</strong> come from families with children 18 &amp; younger</div>
+      </div>
+      <div class="data-highlight">
+        <div class="big-num">+12%</div>
+        <div class="desc"><strong>Higher visit frequency</strong> from families vs. non-family customers</div>
+      </div>
+      <div class="data-highlight">
+        <div class="big-num">+41%</div>
+        <div class="desc"><strong>Higher total spend</strong> per family visit compared to average</div>
+      </div>
+      <div class="data-highlight">
+        <div class="big-num">+26%</div>
+        <div class="desc"><strong>Higher check average</strong> driven by multiple entrees per transaction</div>
+      </div>
+      <div class="data-highlight">
+        <div class="big-num">81%</div>
+        <div class="desc"><strong>Of declining families</strong> are not consciously visiting less&mdash;they&rsquo;re unaware of the shift</div>
+      </div>
+      <div class="data-highlight">
+        <div class="big-num">#1</div>
+        <div class="desc"><strong>Food quality</strong> is the top visit-decision driver, followed by perceived value</div>
+      </div>
+    </div>
+
+    <div class="insight-box fade-up">
+      <h4>Why Families Are Declining</h4>
+      <p><strong>&ldquo;The cost of everything is so high. Chick-fil-A is now a luxury, not a necessity.&rdquo;</strong></p>
+      <p style="margin-top:8px;">Chick-fil-A is perceived as a premium QSR brand. For it to be worth the premium, we have to make it <em>feel</em> worth it through the experience. From our customer surveys, &ldquo;worth it&rdquo; means: <strong>an easy path to great food my kids love, where we feel appreciated and rewarded for our loyalty.</strong></p>
+      <p style="margin-top:8px;">Since 2023, family visit frequency has dropped below the QSR industry average&mdash;breaking a trend where we had consistently tracked above it since 2019. But the good news: 81% of these families aren&rsquo;t choosing to come less. We can win them back.</p>
+    </div>
+
+    <div class="card fade-up" style="margin-top: 32px; text-align:center;">
+      <h3>What Makes Dinner Different?</h3>
+      <p style="color:var(--cfa-gray); margin-top:8px;">Workshop participants identified these unique dinner challenges:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px;">
+        <span class="truett-word" style="background:rgba(21,101,192,0.08); color:#1565C0; border-color:rgba(21,101,192,0.15);">More families with complex orders</span>
+        <span class="truett-word" style="background:rgba(21,101,192,0.08); color:#1565C0; border-color:rgba(21,101,192,0.15);">Younger, less experienced staff</span>
+        <span class="truett-word" style="background:rgba(21,101,192,0.08); color:#1565C0; border-color:rgba(21,101,192,0.15);">Guests have had a long day</span>
+        <span class="truett-word" style="background:rgba(21,101,192,0.08); color:#1565C0; border-color:rgba(21,101,192,0.15);">Greater needs&mdash;multiple generations</span>
+        <span class="truett-word" style="background:rgba(21,101,192,0.08); color:#1565C0; border-color:rgba(21,101,192,0.15);">Less leadership presence</span>
+        <span class="truett-word" style="background:rgba(21,101,192,0.08); color:#1565C0; border-color:rgba(21,101,192,0.15);">Competing priorities: serve well + close on time</span>
+      </div>
+    </div>
+
+    <div class="card fade-up" style="margin-top: 24px; border: 2px dashed var(--cfa-red); text-align: center; padding: 24px;">
+      <p style="font-weight:700; color: var(--cfa-red); margin-bottom:8px;">Winning with Families Guide</p>
+      <p style="color:var(--cfa-gray); font-size:0.88rem;">Available on CFA at Home&mdash;scan the QR code shared during the workshop or ask your BRL for the link.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CULTIVATE GROWTH -->
+<section class="alt-bg" id="growth">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Mindset Shift</span>
+      <h2>Cultivate a Culture of Growth</h2>
+      <p>Move from a demand management mentality to a demand generation mentality.</p>
+    </div>
+
+    <div class="grid-2 fade-up">
+      <div class="card" style="border-left: 4px solid var(--cfa-light-gray);">
+        <h3 style="color:var(--cfa-gray);">Demand Management</h3>
+        <p>Receiving sales that are already coming your way. Survive mode. &ldquo;Keeping up&rdquo; with what walks in the door.</p>
+        <p style="margin-top:12px; font-style:italic; font-size:0.85rem; color: var(--cfa-red);"><em>Executing</em> a high volume business</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <h3 style="color:var(--cfa-red);">Demand Generation</h3>
+        <p>Actively pursuing and driving profitable sales growth. Going out and inviting folks to come in ways they haven&rsquo;t before.</p>
+        <p style="margin-top:12px; font-style:italic; font-size:0.85rem; color: var(--cfa-red);"><em>Leading</em> a high volume business</p>
+      </div>
+    </div>
+
+    <div class="card fade-up" style="margin-top: 32px; text-align:center;">
+      <h3>The Big Question</h3>
+      <p style="color:var(--cfa-gray); margin-top:8px; font-size: 1.05rem;">Is this a <strong>receiving</strong> sales strategy, or is this a <strong>driving</strong> sales strategy?</p>
+      <p style="color:var(--cfa-gray); margin-top:12px; font-size:0.88rem;">Use the campaign calendar intentionally. Leverage every tool to change the family experience at dinner, grow profitable sales, and increase visits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EMOTIONAL CONNECTIONS MARKETING -->
+<section id="ecm">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Local Strategy</span>
+      <h2>Emotional Connections Marketing</h2>
+      <p>How do we turn everyday interactions into lasting brand loyalty? Through four pillars: Food, People, Fun, and Community.</p>
+    </div>
+
+    <p class="fade-up" style="text-align:center; color:var(--cfa-gray); margin-bottom:12px; font-size: 0.88rem;">
+      <em>&ldquo;You don&rsquo;t have to be in marketing to be a marketer. Creative ideas can come from anywhere.&rdquo;</em><br>
+      <strong>Think annually. Plan quarterly. Adjust monthly.</strong> It&rsquo;s about what&rsquo;s done <strong>daily</strong>, not what&rsquo;s done in a day.
+    </p>
+
+    <div class="grid-4 fade-up" style="margin-top: 32px;">
+      <div class="pillar-card pillar-food">
+        <div class="pillar-header">&#127828; Food</div>
+        <div class="pillar-body">
+          <ul>
+            <li>Order personalization</li>
+            <li>Sampling in drive-thru &amp; dining room</li>
+            <li>Spotlight rewards &amp; bonus points</li>
+            <li>Free food giveaways</li>
+            <li>BOG distribution</li>
+            <li>Differentiate tiers (Silver vs. Red vs. Signature)</li>
+            <li>Free delivery promotions at night</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar-card pillar-people">
+        <div class="pillar-header">&#129309; People</div>
+        <div class="pillar-body">
+          <ul>
+            <li>Moment-making calendars</li>
+            <li>Spirit nights with schools</li>
+            <li>Daddy-daughter date nights</li>
+            <li>Mother &amp; son events</li>
+            <li>Local partnerships (YMCA, etc.)</li>
+            <li>Everyday drive-thru connections</li>
+            <li>Letters to Santa / holiday events</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar-card pillar-fun">
+        <div class="pillar-header">&#127881; Fun</div>
+        <div class="pillar-body">
+          <ul>
+            <li>Surprise &amp; delight moments</li>
+            <li>Cow cameos &amp; appearances</li>
+            <li>Question-of-the-night games</li>
+            <li>Rock-paper-scissors in drive-thru</li>
+            <li>Bingo nights &amp; trivia</li>
+            <li>Mini Mondays &amp; themed nights</li>
+            <li>Football Friday late-night parties</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar-card pillar-community">
+        <div class="pillar-header">&#127963; Community</div>
+        <div class="pillar-body">
+          <ul>
+            <li>Buddy of Books school reads</li>
+            <li>Fire station partnerships</li>
+            <li>School spirit night partnerships</li>
+            <li>Community toy drives</li>
+            <li>Craft nights for kids</li>
+            <li>Hospital &amp; first responder outreach</li>
+            <li>Volunteer initiatives</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMPLE WEEKLY CALENDAR -->
+    <div class="ecm-calendar fade-up">
+      <h3>Sample Weekly ECM Calendar</h3>
+      <p style="color:var(--cfa-gray); font-size:0.85rem; margin-bottom:16px;">Customize this for your restaurant&mdash;plan something intentional every day.</p>
+      <div class="cal-grid">
+        <div class="cal-header">Monday</div>
+        <div class="cal-header">Tuesday</div>
+        <div class="cal-header">Wednesday</div>
+        <div class="cal-header">Thursday</div>
+        <div class="cal-header">Friday</div>
+        <div class="cal-header">Saturday</div>
+        <div class="cal-header">Sunday</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#E51636,#C0102B);">Bonus Points Day<br>(Drive-Thru)</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#F9A825,#F57F17);">Cow Cameos</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#2E7D32,#1B5E20);">Spirit Night</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#E51636,#C0102B);">Sampling</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#F9A825,#F57F17);">Surprise &amp; Delight</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#1565C0,#0D47A1);">BOG Distribution</div>
+        <div class="cal-day" style="background:linear-gradient(135deg,#9E9E9E,#757575);">Closed</div>
+      </div>
+      <div class="scroll-indicator">Scroll horizontally to see all days &rarr;</div>
+    </div>
+  </div>
+</section>
+
+<!-- WINNING HEARTS EVERY DAY STRATEGY -->
+<section class="alt-bg" id="winning-hearts">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">The Framework</span>
+      <h2>Winning Hearts Every Day</h2>
+      <p>Our customer-facing strategy for becoming the most caring company in the world. Tap each component to explore what it really means.</p>
+    </div>
+
+    <div class="fade-up" style="text-align:center; margin-bottom:20px; color:var(--cfa-gray); font-size:0.88rem; line-height:1.8;">
+      <strong>Three Purposes:</strong><br>
+      1) Customers feel cared for &nbsp;&bull;&nbsp; 2) Deepen relationships &nbsp;&bull;&nbsp; 3) Customers come back
+    </div>
+
+    <div class="wh-diagram fade-up">
+      <div class="wh-center">
+        <div class="wh-heart">
+          <div class="wh-heart-text">Win Moments<br>Every Day</div>
+        </div>
+        <p style="color:var(--cfa-gray); font-size:0.85rem; margin-top:12px;">Growing occasions to care. The heart is a waffle fry&mdash;intentionally uplifted.</p>
+      </div>
+
+      <div class="wh-columns">
+        <!-- LEFT: OPERATIONAL EXCELLENCE -->
+        <div class="wh-col">
+          <div class="wh-col-title">Operational Excellence</div>
+
+          <div class="wh-item" onclick="toggleWH(this)">
+            <h4>&#127828; Craveable Food</h4>
+            <div class="toggle-hint">Tap to explore</div>
+            <div class="wh-detail">
+              <p><strong>Old term:</strong> &ldquo;Great Tasting Food&rdquo;</p>
+              <p><strong>New mindset:</strong> Food that creates an <em>intense desire</em> for more. Not just compliant food (above 140&deg;, cooked correctly) but food you&rsquo;d <em>come back for</em>.</p>
+              <p style="margin-top:8px;"><strong>Challenge:</strong> When tasting food as a team, don&rsquo;t ask &ldquo;Does it meet spec?&rdquo; Ask: <strong>&ldquo;Would you come back for that?&rdquo;</strong></p>
+              <p style="margin-top:8px;">Think about the difference between nuggets at 140&deg; vs. 165&ndash;170&deg;&mdash;it&rsquo;s a totally different product.</p>
+            </div>
+          </div>
+
+          <div class="wh-item" onclick="toggleWH(this)">
+            <h4>&#9201; Fast &amp; Accurate Service</h4>
+            <div class="toggle-hint">Tap to explore</div>
+            <div class="wh-detail">
+              <p>Speed is a top driver for family visit decisions. At dinner, the pressure to be fast and accurate intensifies with complex family orders and less experienced staff.</p>
+              <p style="margin-top:8px;">Families have multiple generations with different needs in a single transaction. Accuracy becomes even more critical.</p>
+            </div>
+          </div>
+
+          <div class="wh-item" onclick="toggleWH(this)">
+            <h4>&#127968; Welcoming Environment</h4>
+            <div class="toggle-hint">Tap to explore</div>
+            <div class="wh-detail">
+              <p><strong>Beyond clean, safe, and refreshing.</strong> The strategy has a higher, aspirational goal.</p>
+              <p style="margin-top:8px;">Think about Truett welcoming guests into his restaurant like they were coming into his home. The friendliness, the energy, the buzz&mdash;especially at night, this will blow people away.</p>
+              <p style="margin-top:8px;">Imagine Truett opening his first restaurant after selling everything he had. That first customer walks in&mdash;imagine how they were greeted.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SECOND MILE SERVICE -->
+        <div class="wh-col">
+          <div class="wh-col-title">Second Mile Service</div>
+
+          <div class="wh-item" onclick="toggleWH(this)">
+            <h4>&#128075; Personal</h4>
+            <div class="toggle-hint">Tap to explore</div>
+            <div class="wh-detail">
+              <p><strong>Get the name for the relationship, not the order.</strong></p>
+              <p style="margin-top:8px;">Don&rsquo;t just say &ldquo;Can I get a name for the order?&rdquo; Introduce yourself first: &ldquo;Hey, my name is JT. What&rsquo;s your name?&rdquo; Then use their name multiple times in the conversation.</p>
+              <p style="margin-top:8px;">With 70% of business in drive-thru, we stopped introducing ourselves when we went outside face-to-face. Big win opportunity at night.</p>
+            </div>
+          </div>
+
+          <div class="wh-item" onclick="toggleWH(this)">
+            <h4>&#128161; Proactive</h4>
+            <div class="toggle-hint">Tap to explore</div>
+            <div class="wh-detail">
+              <p>Proactive vs. reactive service. Don&rsquo;t wait for guests to ask&mdash;anticipate needs. Refills, sauces, napkins, checking on families with young kids.</p>
+              <p style="margin-top:8px;">Courteous is reactive. Friendly and proactive means looking for ways to serve&mdash;without needing credit.</p>
+            </div>
+          </div>
+
+          <div class="wh-item" onclick="toggleWH(this)">
+            <h4>&#127873; Generous</h4>
+            <div class="toggle-hint">Tap to explore</div>
+            <div class="wh-detail">
+              <p>Generosity works&mdash;and we don&rsquo;t need a reason to be generous. BOG cards, surprise treats, going above and beyond.</p>
+              <p style="margin-top:8px;">Think about how we recover from mistakes. The Ritz-Carlton built their reputation not on perfection, but on <em>remarkable recovery</em>. Those are the stories people tell.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wh-foundation">
+        Foundation: Genuinely Friendly Team Members<br>
+        <span>Formerly &ldquo;Attentive &amp; Courteous&rdquo;&mdash;now the foundation of the entire strategy</span>
+      </div>
+
+      <div class="card fade-up" style="margin-top: 24px;">
+        <h3 style="font-size:1rem;">Courteous vs. Friendly: The Shift That Matters</h3>
+        <div class="courteous-grid" style="display:grid; grid-template-columns:1fr 1fr; gap: 16px; margin-top:16px;">
+          <div style="padding:16px; background:var(--cfa-light-gray); border-radius:10px;">
+            <strong style="color:var(--cfa-gray);">Courteous</strong>
+            <p style="font-size:0.85rem; color:var(--cfa-gray); margin-top:6px;">Formal. Reactive. How you treat a stranger on the street. &ldquo;Good morning.&rdquo; Expected. Professional.</p>
+          </div>
+          <div style="padding:16px; background:rgba(229,22,54,0.06); border-radius:10px;">
+            <strong style="color:var(--cfa-red);">Friendly</strong>
+            <p style="font-size:0.85rem; color:var(--cfa-gray); margin-top:6px;">Personal. Proactive. How you treat a friend you haven&rsquo;t seen in 10 years. Warm. Genuine. Smiling. Connected.</p>
+          </div>
+        </div>
+        <p style="margin-top:12px; font-size:0.85rem; color:var(--cfa-gray);">&ldquo;I make my team members take an order without smiling, then take one with a smile. That&rsquo;s the difference between courteous and friendly.&rdquo; &mdash;Workshop participant</p>
+      </div>
+    </div>
+
+    <!-- RATING EXERCISE -->
+    <div class="rating-section fade-up" style="margin-top:56px;">
+      <div class="section-header">
+        <span class="section-tag">Self Assessment</span>
+        <h2 style="font-size:1.5rem;">Rate Your Dinner Day-Part</h2>
+        <p>How does your restaurant perform in each area during dinner (after 5 PM)? Rate 1&ndash;10.</p>
+      </div>
+
+      <div id="ratingCards"></div>
+
+      <div style="text-align:center; margin-top:24px;">
+        <button class="btn" onclick="saveRatings()">Save My Ratings</button>
+        <button class="btn btn-outline" onclick="resetRatings()">Reset</button>
+      </div>
+      <div class="toast" id="ratingsToast">Ratings saved to your browser!</div>
+    </div>
+  </div>
+</section>
+
+<!-- OSAT -->
+<section id="osat">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">The Scorecard</span>
+      <h2>Overall Satisfaction (OSAT)</h2>
+      <p>Chain-wide OSAT by day-part shows dinner after 5 PM has the most room for growth.</p>
+    </div>
+    <div class="card fade-up" style="text-align:center; max-width:500px; margin:0 auto;">
+      <p style="color:var(--cfa-gray); font-size:0.88rem;">Dinner (After 5 PM) Chain-Wide Average</p>
+      <div style="font-size:4.5rem; font-weight:800; color:var(--cfa-red); margin:8px 0; line-height:1;">72</div>
+      <p style="color:var(--cfa-gray); font-size:0.85rem; margin-top:12px;">The big question: <strong>What would it take to make dinner your highest-rated day-part?</strong></p>
+    </div>
+
+    <div class="accordion fade-up" style="margin-top:32px;">
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAccordion(this)">
+          What participants said about improving dinner OSAT
+          <span class="acc-arrow">&#9660;</span>
+        </button>
+        <div class="acc-content">
+          <div class="acc-content-inner">
+            <p><strong>&ldquo;Think about our team members at night.&rdquo;</strong> They went to school all day, then they come to work. Motivating them is a big deal. Some aren&rsquo;t working because they want to&mdash;it&rsquo;s a necessity to help their families. Motivation directly impacts scores.</p>
+            <p style="margin-top:12px;"><strong>&ldquo;Guests at dinner have already been through their whole day.&rdquo;</strong> They want to sit down, relax, and get something to eat. But our team members have been through their day too. The intersection of those two realities is where we need to lead well.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY PLEASURE -->
+<section class="alt-bg" id="my-pleasure">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">The Mindset</span>
+      <h2>&ldquo;My Pleasure&rdquo;</h2>
+      <p>It&rsquo;s not two words. It&rsquo;s a mindset of returning gratitude with our own personal gratitude.</p>
+    </div>
+
+    <div class="pleasure-counter fade-up">
+      <p style="opacity:0.7; font-size:0.85rem;">Chain-Wide &ldquo;My Pleasure&rdquo; Response Rate (SmartShop Data)</p>
+      <div class="counter-num">76%</div>
+      <p style="opacity:0.7; font-size:0.85rem;">The 24% gap is where we make the most difference.</p>
+    </div>
+
+    <div class="pleasure-story fade-up">
+      <div class="story-label">Story from the Workshop</div>
+      <p>&ldquo;In 2002, I was a closing manager. It&rsquo;s 9:30 at night and a lady says her son had an accident in the playground slide. So I&rsquo;m in there cleaning it up. By 9:55, I&rsquo;m walking out and she says &lsquo;Thank you.&rsquo; I said &lsquo;My pleasure.&rsquo; She stopped me: <strong>&lsquo;Don&rsquo;t tell me it&rsquo;s your pleasure to clean that up.&rsquo;</strong></p>
+      <p style="margin-top:12px;">I had to pause. She was right. But I told her&mdash;this was my least favorite task today. But I love that I get to be here. I love my job, the people I work with. From that moment on, My Pleasure was always going to be a <em>mindset</em> for me about how I approached my work.&rdquo;</p>
+    </div>
+
+    <div class="grid-2 fade-up" style="margin-top:32px;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.2rem; margin-bottom:12px;">&#127991;</div>
+        <h3>Two Names on the Name Tag</h3>
+        <p>Every time you say &ldquo;My Pleasure,&rdquo; you&rsquo;re casting a vote for two names: the Chick-fil-A brand and your own. You&rsquo;re reinforcing who we are as a company and who you want to be as a person.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.2rem; margin-bottom:12px;">&#129522;</div>
+        <h3>The Red Magnet</h3>
+        <p><strong>Put it on:</strong> Commit to saying the words. <strong>Take it off:</strong> Be curious&mdash;how did you do? It&rsquo;s on the inside. Nobody sees it but you. Your commitment. Your reflection.</p>
+      </div>
+    </div>
+
+    <div class="insight-box fade-up">
+      <h4>The Workout Analogy</h4>
+      <p>76% of the time, saying &ldquo;My Pleasure&rdquo; is easy&mdash;those are good reps. But the <strong>24% of the time you don&rsquo;t feel like it</strong>&mdash;that&rsquo;s where we make the most difference. Just like the workouts that matter most are the ones you don&rsquo;t feel like doing.</p>
+    </div>
+
+    <!-- PERSONAL TRACKER -->
+    <div class="card fade-up" style="max-width:500px; margin: 32px auto 0; text-align:center;">
+      <h3>My Pleasure Tracker</h3>
+      <p style="color:var(--cfa-gray); font-size:0.85rem; margin-bottom:16px;">Track your intentional &ldquo;My Pleasure&rdquo; moments today</p>
+      <div style="font-size:4rem; font-weight:800; color:var(--cfa-red); line-height:1;" id="pleasureCount">0</div>
+      <div class="counter-btns">
+        <button class="counter-btn minus" onclick="updatePleasure(-1)" aria-label="Decrease count">-</button>
+        <button class="counter-btn plus" onclick="updatePleasure(1)" aria-label="Increase count">+</button>
+        <button class="counter-btn reset" onclick="resetPleasure()">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOG BLITZ RECAP -->
+<section id="bog">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Project IF</span>
+      <h2>BOG Blitz Recap</h2>
+      <p>Imagine Your Future&mdash;if we did a little bit of what we did on a daily basis, what would the business look like?</p>
+    </div>
+    <div class="card fade-up" style="text-align:center;">
+      <div style="font-size:3.5rem; font-weight:800; color:var(--cfa-red); line-height:1;">8,000</div>
+      <p style="font-size:1.05rem; font-weight:600; margin-top:8px;">Be Our Guest cards distributed</p>
+      <p style="color:var(--cfa-gray); margin-top:8px; font-size:0.9rem;">Personal invitations across San Angelo, Abilene, Midland, Amarillo, and surrounding markets.</p>
+    </div>
+
+    <div class="grid-2 fade-up" style="margin-top:24px;">
+      <div class="card">
+        <h3 style="font-size:1rem;">Lessons from the Blitz</h3>
+        <ul style="color:var(--cfa-gray); font-size:0.88rem; padding-left:20px; margin-top:12px; line-height:2;">
+          <li><strong>Generosity works</strong>&mdash;and we don&rsquo;t need a reason</li>
+          <li><strong>The cow is still amazing</strong>&mdash;always the star of every photo</li>
+          <li><strong>Fun matters</strong>&mdash;for us and for the people we serve</li>
+          <li><strong>Accountability follows</strong>&mdash;when we invite, we&rsquo;re accountable for the experience</li>
+          <li><strong>The power of the BOG card</strong>&mdash;intentional, personal, and it drives all 5 critical success factors</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem;">The Power of an Invitation</h3>
+        <p style="color:var(--cfa-gray); margin-top:12px; font-size:0.88rem;">&ldquo;We didn&rsquo;t just drop off a box of 100 and say &lsquo;I hope y&rsquo;all pass those out.&rsquo; We actually invited 8,000 people to come eat Chick-fil-A. Because we&rsquo;re proud of our brand. We love it.&rdquo;</p>
+        <p style="color:var(--cfa-gray); margin-top:12px; font-size:0.88rem;">&ldquo;There&rsquo;s accountability when we invite 8,000 people in. What happens on the other side of the invitation? We hope they come&mdash;and I hope it&rsquo;s good. That&rsquo;s the accountability.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTION PLAN -->
+<section class="alt-bg" id="action">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Take Action</span>
+      <h2>My 30-Day Action Plan</h2>
+      <p>Find 1&ndash;2 things from today and activate them in the next 30 days. Check them off as you go.</p>
+    </div>
+
+    <div class="action-checklist fade-up">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0 of 10 completed</div>
+
+      <div id="checklistItems"></div>
+
+      <div style="margin-top: 32px;">
+        <h3 style="font-size:1rem; margin-bottom:12px;">Add Your Own Action Item</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="customAction" placeholder="Type your own action item..." style="flex:1; padding:12px 16px; border:2px solid var(--cfa-light-gray); border-radius:10px; font-size:0.92rem; font-family:inherit; background:white; min-width:0;" />
+          <button class="btn" style="margin-top:0;" onclick="addCustomAction()">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY NOTES -->
+<section id="notes">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Personal</span>
+      <h2>My Workshop Notes</h2>
+      <p>Capture your thoughts, ideas, and commitments. Everything saves automatically in your browser.</p>
+    </div>
+    <div class="notes-area fade-up">
+      <textarea class="notes-textarea" id="notesArea" placeholder="Type your workshop notes here...&#10;&#10;Ideas to bring back to the restaurant:&#10;&#10;My one big takeaway:&#10;&#10;Questions I still have:"></textarea>
+      <div class="notes-actions">
+        <button class="btn" onclick="downloadNotes()">Download Notes</button>
+        <button class="btn btn-outline" onclick="clearNotes()">Clear</button>
+        <span class="auto-saved" id="autoSaved">Auto-saved</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY QUOTES -->
+<section class="alt-bg" id="quotes">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Inspiration</span>
+      <h2>Words to Remember</h2>
+    </div>
+    <div class="grid-2 fade-up">
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <p style="font-style:italic; font-size:1rem; margin-bottom:12px;">&ldquo;You can&rsquo;t run plays that you don&rsquo;t know.&rdquo;</p>
+        <p style="color:var(--cfa-gray); font-size:0.82rem;">On why every team member must learn the Winning Hearts Every Day strategy</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <p style="font-style:italic; font-size:1rem; margin-bottom:12px;">&ldquo;We never know how we can change a life.&rdquo;</p>
+        <p style="color:var(--cfa-gray); font-size:0.82rem;">From the Because Truett video</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <p style="font-style:italic; font-size:1rem; margin-bottom:12px;">&ldquo;A great company is a caring company.&rdquo;</p>
+        <p style="color:var(--cfa-gray); font-size:0.82rem;">S. Truett Cathy</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <p style="font-style:italic; font-size:1rem; margin-bottom:12px;">&ldquo;Get the name for the relationship, not the order.&rdquo;</p>
+        <p style="color:var(--cfa-gray); font-size:0.82rem;">JT Robinson, on personal service</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <p style="font-style:italic; font-size:1rem; margin-bottom:12px;">&ldquo;If they&rsquo;re not having fun, you&rsquo;re not doing it right.&rdquo;</p>
+        <p style="color:var(--cfa-gray); font-size:0.82rem;">S. Truett Cathy</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cfa-red);">
+        <p style="font-style:italic; font-size:1rem; margin-bottom:12px;">&ldquo;Every time we say My Pleasure, we&rsquo;re casting a vote for two names on the name tag.&rdquo;</p>
+        <p style="color:var(--cfa-gray); font-size:0.82rem;">On the My Pleasure mindset</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Winning Hearts at Night</div>
+  <p>Southwest Region Dinner Workshop<br>Chick-fil-A&mdash;Growing occasions to care.</p>
+  <p style="margin-top:16px; font-size:0.72rem; opacity:0.5;">All content saves locally in your browser. Nothing is sent to a server.</p>
+</footer>
+
+<script>
+// ===== NAVIGATION =====
+const nav = document.getElementById('mainNav');
+const mobileToggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+
+function toggleNav() {
+  const isOpen = navLinks.classList.toggle('open');
+  navOverlay.classList.toggle('open', isOpen);
+  mobileToggle.setAttribute('aria-expanded', isOpen);
+}
+function closeNav() {
+  navLinks.classList.remove('open');
+  navOverlay.classList.remove('open');
+  mobileToggle.setAttribute('aria-expanded', 'false');
+}
+
+mobileToggle.addEventListener('click', toggleNav);
+navOverlay.addEventListener('click', closeNav);
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Nav links: close mobile menu on click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', closeNav);
+});
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 600);
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ===== TOAST HELPER =====
+function showToast(id) {
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ===== COMMITMENT CARD =====
+function saveCommitment() {
+  const val = document.getElementById('commitmentInput').value;
+  if (val.trim()) {
+    localStorage.setItem('cfa_commitment', val);
+    showToast('commitmentToast');
+  }
+}
+function downloadCommitment() {
+  const val = document.getElementById('commitmentInput').value;
+  if (!val.trim()) return;
+  const blob = new Blob([
+    "Because Truett, I will...\n\n" + val +
+    "\n\n---\nChick-fil-A Southwest Region Dinner Workshop"
+  ], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Because-Truett-I-Will.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+(function() {
+  const saved = localStorage.getItem('cfa_commitment');
+  if (saved) document.getElementById('commitmentInput').value = saved;
+})();
+
+// ===== WH ITEMS TOGGLE =====
+function toggleWH(el) {
+  el.classList.toggle('expanded');
+}
+
+// ===== RATING EXERCISE =====
+const ratingComponents = [
+  { name: 'Craveable Food', category: 'Operational Excellence' },
+  { name: 'Fast & Accurate Service', category: 'Operational Excellence' },
+  { name: 'Welcoming Environment', category: 'Operational Excellence' },
+  { name: 'Personal', category: 'Second Mile Service' },
+  { name: 'Proactive', category: 'Second Mile Service' },
+  { name: 'Generous', category: 'Second Mile Service' },
+  { name: 'Genuinely Friendly Team Members', category: 'Foundation' },
+];
+
+function buildRatings() {
+  const container = document.getElementById('ratingCards');
+  const savedRatings = JSON.parse(localStorage.getItem('cfa_ratings') || '{}');
+  container.innerHTML = ratingComponents.map(c => {
+    const val = savedRatings[c.name] || 5;
+    return `
+      <div class="rating-card">
+        <h4>${c.name} <span style="font-weight:400;color:var(--cfa-gray);font-size:0.78rem;">\u2014 ${c.category}</span></h4>
+        <div class="rating-slider-wrap">
+          <input type="range" min="1" max="10" value="${val}" class="rating-slider" data-name="${c.name}"
+            oninput="updateSlider(this)" aria-label="${c.name} rating">
+          <div class="rating-val">${val}</div>
+        </div>
+        <div class="rating-labels"><span>Opportunity</span><span>Excelling</span></div>
+      </div>`;
+  }).join('');
+  document.querySelectorAll('.rating-slider').forEach(s => updateSlider(s));
+}
+
+function updateSlider(el) {
+  if (el.target) el = el.target;
+  const val = el.value;
+  const pct = ((val - 1) / 9) * 100;
+  el.style.background = `linear-gradient(90deg, var(--cfa-red) ${pct}%, var(--cfa-light-gray) ${pct}%)`;
+  el.parentElement.querySelector('.rating-val').textContent = val;
+}
+
+function saveRatings() {
+  const ratings = {};
+  document.querySelectorAll('.rating-slider').forEach(s => {
+    ratings[s.dataset.name] = parseInt(s.value);
+  });
+  localStorage.setItem('cfa_ratings', JSON.stringify(ratings));
+  showToast('ratingsToast');
+}
+
+function resetRatings() {
+  localStorage.removeItem('cfa_ratings');
+  buildRatings();
+}
+
+buildRatings();
+
+// ===== CHECKLIST =====
+const defaultActions = [
+  { title: "Share Truett's legacy with my team", desc: 'Show the "Because Truett" video and have team write their own commitments' },
+  { title: 'Teach Winning Hearts Every Day to night crew', desc: 'Use the activation toolkit (English & Spanish) to train team members' },
+  { title: 'Implement one Emotional Connections activity per week', desc: 'Build a weekly calendar: Food, People, Fun, Community' },
+  { title: 'Introduce names before asking for the order', desc: '"Hi, my name is ___. What\'s yours?" Get the name for the relationship.' },
+  { title: 'Create a surprise & delight plan for drive-thru', desc: '61% of dinner traffic comes through drive-thru. Make it memorable.' },
+  { title: 'Start a moment-making calendar for the dining room', desc: 'Plan themed events: Mini Mondays, spirit nights, family events' },
+  { title: 'Do the "Would you come back for that?" food taste test', desc: 'Shift from compliance to craveability with your leadership team' },
+  { title: 'Plan a BOG distribution for the community', desc: 'Identify local schools, fire stations, and businesses to invite' },
+  { title: 'Put on the red magnet and commit to My Pleasure', desc: 'Put it on: commit. Take it off: be curious about how you did.' },
+  { title: 'Set one dinner OSAT goal for the next quarter', desc: 'What would it take to make dinner your highest-rated day-part?' },
+];
+
+function getChecklist() {
+  return JSON.parse(localStorage.getItem('cfa_checklist') || 'null') ||
+    defaultActions.map(a => ({ ...a, checked: false }));
+}
+
+function buildChecklist() {
+  const container = document.getElementById('checklistItems');
+  const items = getChecklist();
+  container.innerHTML = items.map((item, i) => `
+    <div class="check-item ${item.checked ? 'done' : ''}">
+      <div class="check-box ${item.checked ? 'checked' : ''}" onclick="toggleCheck(${i})" role="checkbox" aria-checked="${item.checked}" tabindex="0"></div>
+      <div class="check-text">
+        <strong>${item.title}</strong>
+        <span>${item.desc}</span>
+      </div>
+    </div>`).join('');
+  updateProgress(items);
+}
+
+function toggleCheck(i) {
+  const items = getChecklist();
+  items[i].checked = !items[i].checked;
+  localStorage.setItem('cfa_checklist', JSON.stringify(items));
+  buildChecklist();
+}
+
+function addCustomAction() {
+  const input = document.getElementById('customAction');
+  if (!input.value.trim()) return;
+  const items = getChecklist();
+  items.push({ title: input.value.trim(), desc: 'Custom action item', checked: false });
+  localStorage.setItem('cfa_checklist', JSON.stringify(items));
+  input.value = '';
+  buildChecklist();
+}
+
+function updateProgress(items) {
+  const done = items.filter(i => i.checked).length;
+  const total = items.length;
+  const pct = total ? (done / total * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} of ${total} completed`;
+}
+
+buildChecklist();
+
+// ===== MY PLEASURE COUNTER =====
+let pleasureCount = parseInt(localStorage.getItem('cfa_pleasure') || '0');
+document.getElementById('pleasureCount').textContent = pleasureCount;
+
+function updatePleasure(delta) {
+  pleasureCount = Math.max(0, pleasureCount + delta);
+  document.getElementById('pleasureCount').textContent = pleasureCount;
+  localStorage.setItem('cfa_pleasure', String(pleasureCount));
+}
+function resetPleasure() {
+  pleasureCount = 0;
+  document.getElementById('pleasureCount').textContent = '0';
+  localStorage.setItem('cfa_pleasure', '0');
+}
+
+// ===== NOTES =====
+const notesArea = document.getElementById('notesArea');
+(function() {
+  const savedNotes = localStorage.getItem('cfa_notes');
+  if (savedNotes) notesArea.value = savedNotes;
+})();
+
+let saveTimeout;
+notesArea.addEventListener('input', () => {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => {
+    localStorage.setItem('cfa_notes', notesArea.value);
+    const el = document.getElementById('autoSaved');
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2000);
+  }, 500);
+});
+
+function downloadNotes() {
+  const commitment = document.getElementById('commitmentInput').value;
+  const blob = new Blob([
+    "Chick-fil-A Dinner Workshop \u2014 My Notes\n",
+    "==========================================\n\n",
+    notesArea.value,
+    "\n\n---\nBecause Truett, I will: ",
+    commitment || '(not yet written)',
+    "\n"
+  ], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'CFA-Workshop-Notes.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function clearNotes() {
+  if (confirm('Clear all notes? This cannot be undone.')) {
+    notesArea.value = '';
+    localStorage.removeItem('cfa_notes');
+  }
+}
+
+// ===== ACCORDION =====
+function toggleAccordion(trigger) {
+  const content = trigger.nextElementSibling;
+  const isOpen = trigger.classList.contains('open');
+  document.querySelectorAll('.acc-trigger').forEach(t => {
+    t.classList.remove('open');
+    t.nextElementSibling.style.maxHeight = null;
+  });
+  if (!isOpen) {
+    trigger.classList.add('open');
+    content.style.maxHeight = content.scrollHeight + 'px';
+  }
+}
+</script>
+
+</body>
+</html>
